@@ -1,0 +1,9 @@
+{
+  "Demand discipline dominates": {"cost": 0.30, "capacity": 0.8, "pi": 0.3, "strength": 0.7, "buyer_distribution": "uniform", "initial_x": 0.1},
+  "Congestion dominates": {"cost": 0.41, "capacity": 0.8, "pi": 0.3, "strength": 1.3, "buyer_distribution": "beta", "initial_x": 0.1},
+  "Near fold": {"cost": 0.414, "capacity": 0.8, "pi": 0.3, "strength": 1.0, "buyer_distribution": "beta", "initial_x": 0.45},
+  "Multiple equilibria": {"cost": 0.41, "capacity": 0.8, "pi": 0.3, "strength": 1.0, "buyer_distribution": "beta", "initial_x": 0.9},
+  "Cheap-evidence shock": {"cost": 0.25, "capacity": 0.8, "pi": 0.3, "strength": 1.0, "buyer_distribution": "beta", "initial_x": 0.1},
+  "High verification capacity": {"cost": 0.41, "capacity": 1.2, "pi": 0.3, "strength": 1.0, "buyer_distribution": "beta", "initial_x": 0.1},
+  "Noisy agents": {"cost": 0.41, "capacity": 0.8, "pi": 0.3, "strength": 1.0, "buyer_distribution": "beta", "initial_x": 0.1, "seller_behavior": "logit", "buyer_behavior": "logit", "seller_beta": 5.0, "buyer_beta": 5.0}
+}

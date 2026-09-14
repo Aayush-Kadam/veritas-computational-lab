@@ -1,0 +1,55 @@
+\section{Model}
+
+There is a unit mass of sellers. A share $\pi\in(0,1)$ has high quality and the
+remaining share has low quality. High-quality sellers produce genuine favorable
+evidence. A low-quality seller chooses whether to fabricate observationally
+similar evidence at cost $c>0$. Let $x\in[0,1]$ denote the fraction of low-
+quality sellers that fabricate.
+
+Conditional on observing favorable evidence, a buyer's posterior probability of
+high quality is
+\begin{equation}
+\mu(x)=\frac{\pi}{\pi+(1-\pi)x}.
+\end{equation}
+Buyer $j$ has threshold $z_j\sim G$ and purchases if and only if
+$\mu(x)\ge z_j$. The distribution $G$ is continuously differentiable on the
+relevant posterior interval with density $g$. Aggregate demand conditional on
+evidence is
+\begin{equation}
+D(x)=G(\mu(x)).
+\end{equation}
+Threshold heterogeneity is compatible with rationality. For example, different
+outside options or losses from low quality generate different posterior cutoffs.
+
+Evidence is audited with probability $q(x)\in[0,1]$. We take $q$ as continuous
+and weakly decreasing, and differentiable wherever local results are applied.
+The survival probability of deceptive evidence is $s(x)=1-q(x)$. Verification
+congestion means $s'(x)>0$. The model permits a hard capacity allocation, a
+smooth rational schedule, or an exponential schedule; the analytical results
+require only the stated regularity and positivity.
+
+A low-quality seller has gross commercial return $R_i\sim F$ if its deception
+survives and a buyer purchases. The CDF $F$ is continuous for the existence
+result and differentiable with density $f$ for local derivatives. A seller
+fabricates when
+\begin{equation}
+R_i s(x)D(x)\ge c.
+\end{equation}
+Define $H(x)=s(x)D(x)$ and cutoff $r(x)=c/H(x)$. When $H>0$, aggregate entry is
+\begin{equation}
+T(x)=1-F(r(x))=1-F\left(\frac{c}{H(x)}\right).
+\end{equation}
+An equilibrium is a fixed point $x=T(x)$.
+
+Fabrication cost $c$ is the paper's technology parameter. A decline in $c$
+represents any innovation that reduces the resources needed to produce a
+persuasive deceptive claim. Verification capacity $A$ may shift the audit
+schedule $q(x,A)$, with $q_A>0$, but remains exogenous. Comparative statics hold
+locally at regular equilibria; the model does not choose $A$.
+
+Timing is as follows. Nature draws seller qualities and returns and buyer
+thresholds. Low-quality sellers choose fabrication taking the aggregate entry
+rate and induced audit and demand schedules as given. Evidence is audited;
+buyers observe surviving favorable evidence, update consistently using $x$, and
+choose whether to purchase. The equilibrium condition makes the conjectured and
+realized entry rates coincide.

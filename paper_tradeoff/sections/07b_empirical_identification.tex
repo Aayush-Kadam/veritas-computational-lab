@@ -1,0 +1,40 @@
+\section{Empirical implications and identification}
+
+Let $e_x=\varepsilon_{xc}$, $e_D=\varepsilon_{Dc}$, and
+$e_s=\varepsilon_{sc}$. At a regular interior equilibrium with $e_x\ne0$,
+\begin{align}
+\mathcal E_B&=-\frac{e_D}{e_x},&
+\mathcal E_C&=\frac{e_s}{e_x},\\
+\Delta&=\frac{1}{1-(e_D+e_s)},&
+\mathcal E_F&=-\frac{e_x}{1-(e_D+e_s)}.
+\label{eq:recovery}
+\end{align}
+Observed local cost elasticities of deceptive participation, buyer demand, and
+deception survival therefore recover all three forces. This is an algebraic
+inversion of the model, not a claim that the variables are easy to measure.
+
+Let $Z$ affect outcomes only through fabrication cost and define
+$\beta_j=d\log j/dZ$. If $\beta_x\ne0$, then
+\begin{equation}
+\mathcal E_B=-\frac{\beta_D}{\beta_x},\qquad
+\mathcal E_C=\frac{\beta_s}{\beta_x}.
+\label{eq:shockratios}
+\end{equation}
+The unknown cost first stage cancels, but $\mathcal E_F$ and $\Delta$ are not
+separately identified without it. Exclusion is demanding because a technology
+event may also alter buyer beliefs, verification, legitimate information supply,
+and seller composition.
+
+For online reviews, $x$ would be the fraction of eligible sellers attempting
+manipulation, $s$ the fraction of their deceptive submissions that remain
+visible, and $D$ an independently measured transaction outcome. Amazon research
+links purchases of fake reviews to ratings and sales rank \citep{he2022market},
+while recent structural work measures misinformation, mistrust, and demand
+\citep{gandhi2025misinformation}. Neither public design observes attempted and
+surviving manipulation with a clean fabrication-cost shifter. We therefore
+report identification and data requirements, not a calibration.
+
+On a stable branch, a cost increase implies $e_x<0$, $e_D\ge0$, and
+$e_s\le0$. Local complementarity implies $|\beta_s|>|\beta_D|$ for any
+nonzero pure cost shifter. A violation rejects some combination of the model,
+measurement mapping, exclusion restriction, and same-branch assumption.

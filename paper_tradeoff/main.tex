@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,natbib,setspace}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/paper/}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\title{Verification Congestion and the Market Discipline of Deception}
+\providecommand{\paperauthor}{Anonymous manuscript}
+\author{\paperauthor}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The cost of producing persuasive evidence can fall faster than verification
+capacity. More deception then congests verification but lowers posterior
+credibility and causes rational buyers to withdraw. With heterogeneous sellers
+and Bayesian buyer thresholds, we derive the exact response to fabrication cost.
+The entry elasticity equals seller participation sensitivity divided by one
+minus the net congestion--discipline feedback. Cheaper evidence raises deception
+on every stable interior branch; its induced demand and deception-survival
+responses are governed by the same feedback factor. Near a fold, local entry
+sensitivity can diverge while the demand-to-survival response ratio remains
+pinned down by their respective elasticities. Demand discipline that dominates
+congestion globally implies uniqueness. Across any two ordered equilibria, the
+log demand decline is strictly smaller than the log increase in deception
+survival. Response ratios identify local demand discipline and verification
+congestion from a pure cost shifter even when its first-stage magnitude is
+unknown, although current public review data do not jointly supply the required
+outcomes. Rational withdrawal therefore limits both the amplification and the
+economic size of congestion-driven deception.
+\end{abstract}
+\onehalfspacing
+\input{sections/01_introduction}
+\input{sections/02_related_literature}
+\input{sections/03_model}
+\input{sections/04_representative_benchmark}
+\input{sections/05_congestion_discipline}
+\input{sections/06_equilibrium_results}
+\input{sections/07_numerical_analysis}
+\input{sections/07b_empirical_identification}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+\appendix
+\input{appendix/proofs}
+\input{appendix/numerical_appendix}
+\input{appendix/robustness}
+\bibliographystyle{apalike}
+\bibliography{references}
+\end{document}

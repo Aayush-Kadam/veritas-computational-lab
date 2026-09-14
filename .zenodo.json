@@ -1,0 +1,12 @@
+{
+  "title": "VERITAS: Verification Congestion and the Market Discipline of Deception",
+  "description": "Reproducible analytical and agent-based computational laboratory. All computational outputs are model-generated, not human or empirical data.",
+  "creators": [{"name": "Kadam, Aayush"}],
+  "license": "MIT",
+  "upload_type": "software",
+  "version": "0.1-computational-lab",
+  "publication_date": "2026-09-15",
+  "related_identifiers": [{"identifier": "https://github.com/Aayush-Kadam/veritas-computational-lab", "relation": "isSupplementTo", "scheme": "url"}],
+  "keywords": ["information economics", "verification congestion", "Bayesian demand", "agent-based simulation", "computational economics"],
+  "notes": "All outputs are simulated model outcomes. No human-subject or empirical data are included."
+}

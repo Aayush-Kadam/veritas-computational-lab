@@ -1,0 +1,143 @@
+\section{Equilibrium results}
+
+Define seller participation-margin sensitivity by
+\begin{equation}
+\mathcal E_F(r)=\frac{r f(r)}{1-F(r)}.
+\end{equation}
+This is the return cutoff multiplied by the hazard rate of the seller-return
+distribution. It is large when substantial seller mass lies near the marginal
+return among the remaining nonparticipants.
+
+\begin{proposition}[Amplification identity]
+At an interior equilibrium with $c,H>0$, differentiable $F$, and positive seller
+survival,
+\begin{equation}
+T'(x)=\mathcal E_F(r(x))
+\left[\mathcal E_C(x)-\mathcal E_B(x)\right].
+\end{equation}
+\end{proposition}
+
+The identity has two implications. First, a local fold requires
+$\mathcal E_C>\mathcal E_B$: seller heterogeneity cannot turn a negative net
+feedback into complementarity. Second, a fold requires the stronger condition
+$\mathcal E_F(\mathcal E_C-\mathcal E_B)=1$, and local amplification beyond
+the fold requires the expression to exceed one. Responsive seller participation
+can magnify a small positive gap, but this route is fragile if it relies on an
+arbitrarily concentrated return distribution.
+
+\begin{theorem}[Bayesian discipline and uniqueness]
+Suppose $H:[0,1]\rightarrow(0,\infty)$ and $F$ are continuous, so $T$ is a
+continuous self-map of $[0,1]$. Suppose $s$ and $D$ are differentiable on
+$(0,1)$ and $B(x)\ge C(x)$ everywhere on that interval. Then the equilibrium
+exists and is unique.
+\end{theorem}
+
+Demand discipline makes $H$ non-increasing, so the entry cutoff is
+non-decreasing and $T$ is non-increasing. The fixed-point residual $T(x)-x$ is
+therefore strictly decreasing. Continuity and the endpoint inequalities give
+existence. The condition is sufficient, not necessary: a market may be unique
+even if congestion dominates locally.
+
+\begin{theorem}[Equilibrium demand-loss bound]
+Let $x_L<x_H$ be two equilibria under a common $c>0$. If $s(x_k)$,
+$D(x_k)$, and $H(x_k)$ are positive for $k\in\{L,H\}$, then
+\begin{equation}
+\log\frac{D(x_L)}{D(x_H)}
+<\log\frac{s(x_H)}{s(x_L)}.
+\label{eq:bound}
+\end{equation}
+Equivalently,
+$1-D(x_H)/D(x_L)<1-s(x_L)/s(x_H)$.
+\end{theorem}
+
+The theorem is the main global restriction. It requires neither differentiability
+of $F$ nor monotonic profitability between the equilibria. Since entry is larger
+at $x_H$, monotonicity of any CDF forces the high-entry cutoff to be lower. The
+profitability multiplier $H=sD$ must therefore be strictly higher. The survival
+gain must more than compensate for the loss of buyers.
+
+As an immediate implication, if the verification technology places the cap
+$s(x_H)/s(x_L)\le K$ for $K\ge1$, then $D(x_L)/D(x_H)<K$.
+
+The bound cannot be uniformly tightened without restricting seller
+participation. By concentrating a continuous seller-return distribution near the
+relevant cutoff, two different participation rates can be supported by cutoffs
+with a ratio arbitrarily close to one. The slack in (\ref{eq:bound}) then
+approaches zero. Conversely, when $s(x_L)=0$, as in some hard-cap boundary
+cases, the log bound is undefined and has no quantitative bite.
+
+\begin{proposition}[Stable primitive sharpness]
+\label{prop:stable-sharpness}
+For every $\eta>0$, there exist uniform buyer thresholds, a smooth rational
+audit technology, a positive fabrication cost, and a bounded continuously
+differentiable seller-return distribution with two locally stable interior
+equilibria $x_L<x_H$ such that
+\[
+0<\log\frac{s_H}{s_L}-\log\frac{D_L}{D_H}<\eta.
+\]
+The seller density can be strictly positive at both participation cutoffs.
+\end{proposition}
+
+Thus stability and interiority do not create a uniform gap. The construction
+permits the seller density at the two margins to be arbitrarily small.
+Restrictions that bound that density away from zero, or constrain its shape
+jointly across the cutoff interval, may restore quantitative slack.
+
+\subsection{The cheap-evidence shock}
+
+Let
+\[
+\Delta(x)=1-T'(x)=1-\mathcal E_F(\mathcal E_C-\mathcal E_B).
+\]
+Regularity requires $\Delta\ne0$. Dynamic stability under the adaptive entry
+rule $x_{t+1}=T(x_t)$ requires $|T'|<1$, which implies $\Delta>0$ but is a
+stronger condition.
+
+\begin{proposition}[Fabrication-cost response]
+\label{prop:cost-response}
+At a regular interior equilibrium,
+\begin{align}
+\frac{dx}{dc}&=-\frac{x\mathcal E_F}{c\Delta},\\
+\varepsilon_{xc}\equiv\frac{d\log x}{d\log c}
+&=-\frac{\mathcal E_F}{\Delta}.
+\end{align}
+Consequently, every dynamically stable interior branch with an active seller
+margin satisfies $dx/dc<0$.
+\end{proposition}
+
+The numerator is the direct participation response holding aggregate entry
+fixed. The factor $1/\Delta$ is the equilibrium feedback factor. In a local
+complementarity region, $0<T'<1$ on a stable branch and the factor exceeds one.
+Congestion increases amplification and demand discipline reduces it when the
+other local objects are held fixed.
+
+The same proposition implies the market and verification responses
+Under Proposition 3,
+\begin{align}
+\varepsilon_{Dc}&=\frac{\mathcal E_B\mathcal E_F}{\Delta},&
+\varepsilon_{sc}&=-\frac{\mathcal E_C\mathcal E_F}{\Delta}.
+\end{align}
+If $\mathcal E_C>0$, then
+\begin{equation}
+\frac{\varepsilon_{Dc}}{-\varepsilon_{sc}}
+=\frac{\mathcal E_B}{\mathcal E_C}.
+\end{equation}
+In a complementarity region, the absolute demand response is strictly smaller
+than the survival response.
+
+Raising fabrication cost reduces entry, increases demand, and lowers deception
+survival; cheapening evidence reverses all three signs. The local inequality can
+be integrated along a connected regular branch segment on which complementarity
+persists. It parallels, but does not prove, Theorem 2: the branch result compares
+different costs, whereas Theorem 2 compares ordered equilibria at one cost.
+
+For stable regular equilibria approaching a fold from below,
+$T'(x)\to1^-$. If $\mathcal E_F$ converges to a finite strictly positive value,
+the feedback factor and $|\varepsilon_{xc}|$ diverge. The absolute demand and
+survival elasticities also diverge when their respective elasticities remain
+positive, while their ratio remains $\mathcal E_B/\mathcal E_C$ whenever it has
+a limit.
+
+The proposition concerns local derivatives. At the fold, the implicit-function
+theorem fails. A discontinuous jump after a finite shock additionally requires a
+branch-selection or adjustment account and is not asserted here.

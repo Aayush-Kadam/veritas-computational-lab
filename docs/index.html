@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VERITAS browser laboratory for verification congestion and market discipline.">
+  <title>VERITAS Computational Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="VERITAS home">VERITAS<span>LAB</span></a>
+    <nav><a href="#model">Model</a><a href="#about">About</a><a id="repo-link" href="https://github.com/Aayush-Kadam/veritas-computational-lab">Source</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Computational economics · open research instrument</p>
+        <h1>When verification gets crowded, does deception spread?</h1>
+        <p class="lede">Explore a market where fabricated evidence competes for scarce verification and buyers discipline the market by withdrawing demand.</p>
+      </div>
+      <div class="model-mark" aria-hidden="true"><span>π</span><i></i><span>μ</span><i></i><span>D</span></div>
+    </section>
+
+    <div class="notice"><strong>SIMULATED MODEL OUTCOME</strong><span>No human-subject observations, field data, causal estimates, or empirical calibration.</span></div>
+
+    <section class="lab" id="model">
+      <form class="controls" id="controls">
+        <div class="section-heading"><span>01</span><div><h2>Set the market</h2><p>Adjust assumptions, then run a seeded synthetic market.</p></div></div>
+        <label>Fabrication cost <output id="cost-value">0.41</output><input id="cost" type="range" min="0.05" max="0.90" step="0.01" value="0.41"></label>
+        <label>Verification capacity <output id="capacity-value">0.80</output><input id="capacity" type="range" min="0.05" max="1.50" step="0.05" value="0.80"></label>
+        <label>Verification congestion <output id="congestion-value">1.00</output><input id="congestion" type="range" min="0.20" max="2.00" step="0.10" value="1.00"></label>
+        <label>Prior high quality <output id="prior-value">0.30</output><input id="prior" type="range" min="0.05" max="0.95" step="0.05" value="0.30"></label>
+        <label>Buyer discipline <output id="discipline-value">2.00</output><input id="discipline" type="range" min="0.50" max="6.00" step="0.25" value="2.00"></label>
+        <label>Seller decision noise <output id="seller-noise-value">0.05</output><input id="seller-noise" type="range" min="0" max="0.50" step="0.01" value="0.05"></label>
+        <label>Buyer decision noise <output id="buyer-noise-value">0.05</output><input id="buyer-noise" type="range" min="0" max="0.50" step="0.01" value="0.05"></label>
+        <div class="paired">
+          <label>Population<select id="population"><option>100</option><option>500</option><option selected>1000</option><option>5000</option><option>10000</option></select></label>
+          <label>Seed<input id="seed" type="number" min="0" max="2147483647" value="8501"></label>
+        </div>
+        <button type="submit">Run simulated market <span>→</span></button>
+      </form>
+
+      <section class="results" aria-live="polite">
+        <div class="section-heading"><span>02</span><div><h2>Read the outcome</h2><p id="run-caption">Seed 8501 · 20 adaptive periods · 2,000 agents</p></div></div>
+        <div class="metrics primary">
+          <article><small>Deceptive entry</small><strong id="x">—</strong><em>x</em></article>
+          <article><small>Deceptive survival</small><strong id="s">—</strong><em>s</em></article>
+          <article><small>Buyer demand</small><strong id="D">—</strong><em>D</em></article>
+          <article><small>Posterior quality</small><strong id="mu">—</strong><em>μ</em></article>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><h3>Market path</h3><div class="legend"><span class="lx">x entry</span><span class="ld">D demand</span><span class="lm">μ posterior</span></div></div>
+          <canvas id="chart" width="900" height="350" role="img" aria-label="Simulated market path across 20 periods"></canvas>
+        </div>
+        <div class="metrics forces">
+          <article><small>Seller sensitivity</small><strong id="EF">—</strong><em>E<sub>F</sub></em></article>
+          <article><small>Congestion</small><strong id="EC">—</strong><em>E<sub>C</sub></em></article>
+          <article><small>Buyer discipline</small><strong id="EB">—</strong><em>E<sub>B</sub></em></article>
+          <article><small>Feedback multiplier</small><strong id="Delta">—</strong><em>Δ</em></article>
+        </div>
+        <div class="interpretation"><span>Model reading</span><p id="interpretation">Run the model to see how congestion and demand discipline interact.</p><button id="download" type="button">Download this run (.json)</button></div>
+      </section>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-heading light"><span>03</span><div><h2>What the model says</h2></div></div>
+      <div class="about-grid">
+        <p>The equilibrium feedback is organized by <code>Tₓ = E<sub>F</sub>(E<sub>C</sub> − E<sub>B</sub>)</code>. Seller sensitivity amplifies the difference between verification congestion and buyer discipline.</p>
+        <p>This browser lab is a transparent, dependency-free companion to the full Python simulator. The repository preserves the advanced Streamlit lab, tests, theory oracle, and computational reproduction.</p>
+        <p><strong>Boundary:</strong> the parameters are theoretical designs, not empirical estimates. Outputs demonstrate model behavior and must not be interpreted as evidence about people or real markets.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>VERITAS v0.1 Computational Lab</span><span>MIT licensed · Reproducible · Synthetic</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

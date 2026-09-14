@@ -1,0 +1,66 @@
+\section{Numerical illustration}
+
+The computation is designed to illustrate theorem scope, not to search for a
+preferred result. We cross five rational buyer-threshold distributions, three
+seller-return distributions, three audit technologies, three capacity values,
+and 29 fabrication costs. All fixed points are bracketed on $[0,1]$, refined,
+and residual checked. Local stability means $|T'(x)|<1$. Appendix B gives the
+complete grid and tolerances.
+
+Figure~\ref{fig:maps} contrasts a uniform-buyer case with a smooth three-
+equilibrium case. In the first panel demand discipline makes the entry map
+decreasing. In the second, a region of congestion dominance creates three
+crossings. This establishes possibility in the specified model, not a general
+multiplicity theorem.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figure2_equilibria.pdf}
+\caption{A unique-equilibrium benchmark and a smooth three-equilibrium
+illustration. Dots mark residual-verified fixed points.}
+\label{fig:maps}
+\end{figure}
+
+The screen contains 257 parameter rows with at least three equilibria and two
+stable outer branches. Of these, 233 use hard-cap auditing. Nineteen carry no
+automatic plausibility flag, but seventeen of those retain the boundary
+$x_L=0$. Only two cases are both unflagged and fully interior. Their relative
+demand losses between stable branches are 5.47 and 6.12 percent, corresponding
+to log losses of 0.0562 and 0.0631.
+
+Figure~\ref{fig:frontier} plots log demand loss against the maximum entry-map
+slope. Large losses occur in the boundary or flagged group. The two fully
+interior unflagged observations sit near the bottom-left. The finite grid does
+not prove that larger smooth cases are impossible. It does show that robust
+large trust tipping is not an implication of the theorem's primitives.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.72\textwidth]{figure3_frontier.pdf}
+\caption{Multiplicity strength and rational-demand deterioration in the
+structured screen. Percentages are model outcomes, not empirical estimates.}
+\label{fig:frontier}
+\end{figure}
+
+Figure~\ref{fig:costshock} follows stable equilibria as fabrication cost varies
+in the smooth three-equilibrium specification. Within each regular branch,
+lower cost raises deceptive entry and lowers rational demand, as
+Proposition~\ref{prop:cost-response}
+predicts. The feedback factor rises sharply on approach to a fold. The plot is
+an illustration of local sensitivity, not evidence that a market must jump or
+that a particular branch will be selected after a fold.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figure4_cost_shock.pdf}
+\caption{Fabrication cost, stable equilibrium outcomes, and the equilibrium
+feedback factor. Disconnected curves are distinct stable branches.}
+\label{fig:costshock}
+\end{figure}
+
+The distributional pattern accords with the decomposition. Multiplicity is
+favored when $G(\mu)$ is high but $\mu g(\mu)/G(\mu)$ is low: many buyers still
+purchase, but little buyer mass is locally marginal. Calling such buyers
+``tolerant'' is shorthand for this precise shape restriction. A concentrated
+seller distribution can raise $\mathcal E_F$, but cannot relax the demand-loss
+bound or reverse a negative net feedback.

@@ -1,0 +1,30 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "benchmarks": [
+    {
+      "agents_per_side": 100,
+      "total_agents": 200,
+      "seconds": 0.07505250000394881,
+      "agent_decisions_per_second": 2664.801305612434
+    },
+    {
+      "agents_per_side": 1000,
+      "total_agents": 2000,
+      "seconds": 0.023620099993422627,
+      "agent_decisions_per_second": 84673.64662117985
+    },
+    {
+      "agents_per_side": 10000,
+      "total_agents": 20000,
+      "seconds": 0.024848400033079088,
+      "agent_decisions_per_second": 804880.7960824551
+    },
+    {
+      "agents_per_side": 100000,
+      "total_agents": 200000,
+      "seconds": 0.043467900017276406,
+      "agent_decisions_per_second": 4601096.439453242
+    }
+  ]
+}

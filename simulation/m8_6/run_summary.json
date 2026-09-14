@@ -1,0 +1,9 @@
+{
+  "markets": 23276,
+  "synthetic_agent_decisions": 29219600,
+  "reference_runtime_seconds": 19.82337830000324,
+  "hardware": "Windows-11-10.0.26200-SP0",
+  "factorial_cells": 1728,
+  "verdict": "COMPUTATIONAL-EVIDENCE-MIXED",
+  "human_data": false
+}

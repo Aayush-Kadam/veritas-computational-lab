@@ -1,0 +1,180 @@
+\section{Proofs}
+
+\subsection{Posterior and demand}
+The mass of favorable evidence from high-quality sellers is $\pi$ and that from
+low-quality sellers is $(1-\pi)x$. Bayes' rule gives
+$\mu=\pi/[\pi+(1-\pi)x]$. Differentiation yields
+$\mu'=-\pi(1-\pi)/[\pi+(1-\pi)x]^2$. Because $D=G(\mu)$,
+$D'=g(\mu)\mu'\le0$.
+
+\subsection{Representative-buyer discipline}
+For $x>x_T$, posterior quality is below the buyer's purchase cutoff. The buyer
+does not purchase unverified evidence. A low-quality seller's purchase-
+contingent gross return from fabrication is therefore zero, while fabrication
+cost is $c>0$. Fabrication is strictly dominated, contradicting $x>0$.
+\qed
+
+\subsection{Proof of Proposition 1}
+The product rule gives $H'/H=s'/s+D'/D=C-B$. Since $r=c/H$,
+$r'/r=-H'/H$. Hence
+\[
+T'=-f(r)r'=rf(r)(C-B).
+\]
+At an interior equilibrium, $x=1-F(r)>0$. Therefore
+$rf(r)=x\mathcal E_F(r)$ and $C-B=(\mathcal E_C-\mathcal E_B)/x$,
+which proves the identity. \qed
+
+The posterior component satisfies
+\[
+-\frac{x\mu'}{\mu}=\frac{(1-\pi)x}{\pi+(1-\pi)x}=1-\mu.
+\]
+Substituting $D'=g(\mu)\mu'$ gives
+$\mathcal E_B=[\mu g(\mu)/G(\mu)](1-\mu)$.
+
+\subsection{Proof of Theorem 1}
+The condition $B\ge C$ implies $H'/H=C-B\le0$, so $H$ is non-increasing.
+Because $c>0$, $r=c/H$ is non-decreasing. Since every CDF is non-decreasing,
+$T=1-F(r)$ is non-increasing. For $y>x$,
+\[
+[T(y)-y]-[T(x)-x]=T(y)-T(x)-(y-x)<0.
+\]
+Thus $T(x)-x$ is strictly decreasing and has at most one zero. A continuous
+self-map satisfies $T(0)-0\ge0$ and $T(1)-1\le0$, so the intermediate value
+theorem gives a zero. \qed
+
+\subsection{Proof of Theorem 2 and its technological-cap implication}
+Let $r_k=c/H_k$. At equilibrium, $x_k=1-F(r_k)$. Suppose contrary that
+$r_H\ge r_L$. Monotonicity of $F$ would imply
+$x_H=1-F(r_H)\le1-F(r_L)=x_L$, a contradiction. Hence $r_H<r_L$.
+Since $c>0$, $H_H>H_L$. Using $H_k=s_kD_k$ gives
+$s_HD_H>s_LD_L$, or $D_L/D_H<s_H/s_L$. Positivity permits logs.
+If $s_H/s_L\le K$, transitivity gives $D_L/D_H<K$. \qed
+
+\subsection{Sharpness}
+The slack in Theorem 2 is exactly
+\[
+\log\frac{s_H}{s_L}-\log\frac{D_L}{D_H}
+=\log\frac{H_H}{H_L}=\log\frac{r_L}{r_H}>0.
+\]
+Fix two desired participation rates $0<x_L<x_H<1$ and a cutoff $r_0>0$.
+For each $n$, choose a continuous CDF $F_n$ whose quantiles associated with
+upper-tail probabilities $x_L$ and $x_H$ are $r_0+1/n$ and $r_0$, respectively;
+a rescaled logistic or normal CDF supplies such a sequence. Set
+$H_{L,n}=c/(r_0+1/n)$ and $H_{H,n}=c/r_0$. Then both participation equations
+hold and the slack is $\log(1+1/(nr_0))\to0$. Thus no distribution-free
+positive tightening is possible. \qed
+
+\subsection{Proof of Proposition~\ref{prop:stable-sharpness}}
+Fix $x_L=1/4$, $x_H=1/2$, $\pi=1/2$, and uniform buyer thresholds, so
+$D(x)=1/(1+x)$ and $D_L/D_H=6/5$. For any $\eta>0$, choose
+$0<\delta<\min\{\eta,0.01\}$. Set $s_L=2/5$ and
+$s_H=(2/5)(6/5)e^\delta<1$. Let
+\[
+v_L=\frac{s_L}{1-s_L},\quad v_H=\frac{s_H}{1-s_H},\quad
+v(x)=v_L\exp\left\{\frac{x-x_L}{x_H-x_L}
+\log\frac{v_H}{v_L}\right\},
+\]
+and use $q(x,A)=A/[A+v(x)]$ at $A=1$. Then $s=1-q=v/(1+v)$,
+$q_A>0$, $q_x<0$, and the specified endpoint survivals obtain.
+
+Take $c=1$, $H_k=s_kD_k$, and $r_k=1/H_k$. Then
+$H_H/H_L=e^\delta$, so $r_H<r_L$ and the bound's slack is
+$\log(r_L/r_H)=\delta<\eta$. Construct a bounded $C^1$ seller CDF satisfying
+$F(r_H)=1-x_H$ and $F(r_L)=1-x_L$ by monotone cubic Hermite interpolation
+between these points and two exterior support endpoints. Choose a common
+strictly positive endpoint density $m$ small enough to preserve monotonicity and
+to satisfy $|r_km(C_k-B_k)|<1$ at both cutoffs. Then
+$1-F(r_k)=x_k$, and the amplification identity makes both interior equilibria
+locally stable. Such an $m$ exists because the endpoint log derivatives are
+finite. \qed
+
+\subsection{Local structural recovery}
+Substitution gives $\mathcal E_B=-e_D/e_x$ and
+$\mathcal E_C=e_s/e_x$. Moreover,
+\[
+e_D+e_s=\frac{\mathcal E_F(\mathcal E_B-\mathcal E_C)}{\Delta}
+=-\frac{T_x}{\Delta}=1-\frac1\Delta.
+\]
+Therefore $\Delta=1/[1-(e_D+e_s)]$ and
+$\mathcal E_F=-e_x\Delta$. If $Z$ operates only through $c$, then
+$\beta_j=e_j(d\log c/dZ)$ for each outcome. Dividing by
+$\beta_x\ne0$ cancels the common first stage and proves
+(\ref{eq:shockratios}). \qed
+
+\subsection{Uniform-buyer rational-congestion benchmark}
+Let $G(\mu)=\mu$, $M=\pi+(1-\pi)x$, and
+$q=A/(A+\lambda M)$. Then $s=\lambda M/(A+\lambda M)$ and
+\[
+\mathcal E_B=1-\mu=\frac{(1-\pi)x}{M},\qquad
+\mathcal E_C=\frac{A(1-\pi)x}{M(A+\lambda M)}.
+\]
+Because $A/(A+\lambda M)<1$, $\mathcal E_C<\mathcal E_B$ for $x>0$.
+Theorem 1 gives uniqueness. This benchmark also shows why a buyer distribution
+with more muted local responsiveness is needed for multiplicity.
+
+\subsection{Proof of Proposition~\ref{prop:cost-response}}
+Holding $x$ and $A$ fixed, $r_c=1/H=r/c$. Hence
+\[
+T_c=-f(r)r_c=-\frac{f(r)r}{c}=-\frac{x\mathcal E_F}{c},
+\]
+where the last equality uses $x=1-F(r)$. Write the equilibrium residual as
+$\Phi(x,c)=x-T(x,c,A)$. At a regular interior equilibrium,
+$\Phi_x=1-T_x=\Delta\ne0$. The implicit-function theorem gives
+\[
+\frac{dx}{dc}=-\frac{\Phi_c}{\Phi_x}
+=\frac{T_c}{1-T_x}=-\frac{x\mathcal E_F}{c\Delta}.
+\]
+Multiplying by $c/x$ proves the elasticity formula. Dynamic stability implies
+$|T_x|<1$ and therefore $\Delta>0$; with an active margin,
+$\mathcal E_F>0$, so the derivative is negative. \qed
+
+\subsection{Demand and survival implications of Proposition~\ref{prop:cost-response}}
+Since $\mathcal E_B=-xD_x/D$ and $\mathcal E_C=xs_x/s$,
+\[
+\frac{d\log D}{d\log c}
+=-\mathcal E_B\frac{d\log x}{d\log c}
+=\frac{\mathcal E_B\mathcal E_F}{\Delta},
+\qquad
+\frac{d\log s}{d\log c}
+=\mathcal E_C\frac{d\log x}{d\log c}
+=-\frac{\mathcal E_C\mathcal E_F}{\Delta}.
+\]
+Division gives the response ratio when $\mathcal E_C>0$. If
+$\mathcal E_C>\mathcal E_B$, the absolute demand response is strictly smaller.
+Integrating this pointwise inequality along a connected regular branch segment
+on which complementarity persists gives the corresponding cross-cost log-change
+inequality. It does not prove Theorem 2 because the integration path changes
+$c$, whereas that theorem compares two equilibria at a common cost. \qed
+
+\subsection{Near-fold limit}
+Along the stated sequence, $\Delta=1-T_x\to0^+$. Therefore $1/\Delta$
+diverges. The formulas in Proposition~\ref{prop:cost-response} establish the remaining
+claims under their stated nonvanishing numerator conditions. At the limiting
+fold, regularity fails, so these derivative statements do not imply a finite
+jump or select a continuation branch. \qed
+
+\subsection{Exogenous verification-capacity comparative statics}
+Define $\mathcal E_A=-As_A/s=Aq_A/s>0$. Holding $x$ fixed,
+$r_A/r=-H_A/H=-s_A/s=\mathcal E_A/A$, and hence
+\[
+T_A=-f(r)r_A=-\frac{x\mathcal E_F\mathcal E_A}{A}.
+\]
+The implicit-function theorem gives
+$\varepsilon_{xA}=-\mathcal E_F\mathcal E_A/\Delta$. The chain rule then
+gives $\varepsilon_{DA}=-\mathcal E_B\varepsilon_{xA}$ and
+\[
+\varepsilon_{sA}=\frac{As_A}{s}+\mathcal E_C\varepsilon_{xA}
+=-\frac{\mathcal E_A(1+\mathcal E_F\mathcal E_B)}{\Delta},
+\]
+where the last equality substitutes
+$\Delta=1-\mathcal E_F(\mathcal E_C-\mathcal E_B)$. \qed
+
+\subsection{Fabrication-cost limits}
+Suppose $H$ is continuous and bounded below by a strictly positive constant and
+$F(0)=0$. As $c\downarrow0$, $r=c/H\to0$ uniformly and every equilibrium
+satisfies $x=1-F(r)\to1$. For bounded seller support with upper endpoint
+$\bar r$, if $c>\bar r\max_x H(x,A)$ then $r>\bar r$ everywhere and $T=0$,
+so $x=0$ is the unique equilibrium. With unbounded support there need not be a
+finite extinction cost, although $x\to0$ as $c\to\infty$ under the same positive
+and bounded $H$ conditions. These qualifications rule out a support-free claim
+that deception vanishes at a finite cost.

@@ -1,0 +1,18 @@
+{
+  "seed": 8501,
+  "n_sellers": 1000,
+  "n_buyers": 1000,
+  "periods": 20,
+  "mode": "adaptive",
+  "pi": 0.3,
+  "cost": 0.41,
+  "capacity": 0.8,
+  "congestion_strength": 1.0,
+  "technology": "rational",
+  "seller_distribution": "lognormal",
+  "seller_params": [0.0, 0.2],
+  "buyer_distribution": "beta",
+  "buyer_params": [2.0, 5.0],
+  "seller_behavior": "rational",
+  "buyer_behavior": "rational"
+}

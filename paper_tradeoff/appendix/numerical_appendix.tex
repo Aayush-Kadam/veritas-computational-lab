@@ -1,0 +1,33 @@
+\section{Computational appendix}
+
+The paper-specific script is \texttt{scripts/reproduce\_paper.py}. It writes
+only \texttt{results/paper} and \texttt{figures/paper}. The buyer distributions
+are Beta$(1,1)$, Beta$(1,2)$, Beta$(2,2)$, Beta$(2,5)$, and Beta$(3,5)$.
+Seller returns are Uniform$(0.5,2)$, Lognormal$(0,0.25)$, and Gamma$(8,0.2)$.
+Audit technologies are hard-cap, rational, and exponential. Capacity is
+$A\in\{0.3,0.8,1.5\}$; fabrication cost uses 29 evenly spaced values from 0.1
+through 0.8; $\pi=0.3$ and the audit scale is one.
+
+For each specification the code evaluates the fixed-point residual on 801 grid
+points, brackets sign changes, applies bisection, and checks tangent candidates
+using the derivative. Displayed examples use 8,001 grid points. Roots are kept
+only when the absolute residual is at most $10^{-8}$. Stability is the adaptive-
+expectations criterion $|T'(x)|<1$.
+
+A row enters the frontier when it has at least three roots and two stable roots.
+Automatic flags identify cases where more than 95 percent buy at both stable
+equilibria, fewer than 5 percent buy at both, or a hard-cap equilibrium lies
+within 0.02 of the capacity kink. A fully interior comparison also requires
+$x_L>10^{-6}$. The exact output contains 257 multiplicity rows and two unflagged
+fully interior rows.
+
+The stability calculation is a local diagnostic, not an equilibrium-selection
+theorem. The parameter grid is structured but finite. It cannot establish a
+global maximum demand loss or empirical plausibility.
+
+For Figure~\ref{fig:costshock}, the same script traces all residual-verified
+roots over a finer fabrication-cost grid in the smooth illustration and retains
+the dynamically stable roots. It records equilibrium entry, demand, survival,
+$T'$, and $1/(1-T')$ in \texttt{results/paper/cost\_branches.csv}. The figure
+uses these recorded values directly; no smoothing or branch-selection rule is
+applied.

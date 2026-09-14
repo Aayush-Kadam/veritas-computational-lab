@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "VERITAS: Verification Congestion and the Market Discipline of Deception"
+type: software
+version: 0.1-computational-lab
+date-released: 2026-09-15
+message: "Please cite the VERITAS computational laboratory and accompanying manuscript."
+authors:
+  - family-names: "Kadam"
+    given-names: "Aayush"
+    alias: "Aayush-Kadam"
+repository-code: "https://github.com/Aayush-Kadam/veritas-computational-lab"
+url: "https://aayush-kadam.github.io/veritas-computational-lab/"
+license: MIT
+abstract: >-
+  Reproducible analytical and agent-based models of verification congestion,
+  deceptive seller entry, and Bayesian buyer demand discipline. Computational
+  outputs are model-generated and are not human or empirical data.

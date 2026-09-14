@@ -1,0 +1,50 @@
+\section{Congestion and Bayesian discipline}
+
+Because $H=sD$,
+\begin{equation}
+\frac{H'(x)}{H(x)}=\frac{s'(x)}{s(x)}+\frac{D'(x)}{D(x)}
+=C(x)-B(x),
+\end{equation}
+where
+\begin{equation}
+C(x)=\frac{s'(x)}{s(x)}=\frac{-q'(x)}{1-q(x)},\qquad
+B(x)=-\frac{D'(x)}{D(x)}=\frac{g(\mu(x))}{G(\mu(x))}[-\mu'(x)].
+\end{equation}
+$C$ is verification-congestion pressure: entry raises the chance that a
+deceptive claim survives. $B$ is Bayesian demand-discipline pressure: entry
+lowers posterior quality and moves marginal buyers out of the market.
+
+For $x>0$, define elasticities $\mathcal E_C=xC$ and $\mathcal E_B=xB$.
+The demand elasticity separates further:
+\begin{equation}
+\mathcal E_B(x)=
+\underbrace{\frac{\mu g(\mu)}{G(\mu)}}_{\mathcal E_G(\mu)}
+\underbrace{\left(-\frac{x\mu'(x)}{\mu(x)}\right)}_{\mathcal E_\mu(x)}.
+\end{equation}
+Bayes' rule gives
+\begin{equation}
+\mathcal E_\mu(x)=\frac{(1-\pi)x}{\pi+(1-\pi)x}=1-\mu(x)\in[0,1-\pi].
+\end{equation}
+Thus demand discipline reflects both how strongly entry degrades credibility and
+how much buyer mass lies near the current posterior relative to the mass already
+purchasing.
+
+Thus $H'(x)>0$ if and only if $C(x)>B(x)$. If in addition $f(r(x))>0$,
+seller entry is locally complementary, $T'(x)>0$, if and only if
+$C(x)>B(x)$. Proposition 1 below gives the equilibrium-normalized identity.
+
+The density qualification matters. If no seller lies near the participation
+cutoff, profitability can rise without changing entry locally.
+
+Figure~\ref{fig:forces} illustrates the opposing elasticities for a smooth
+Beta-threshold example. Congestion initially dominates, but buyer discipline
+eventually becomes stronger. The figure is an illustration, not a theorem about
+all distributional shapes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.72\textwidth]{figure1_forces.pdf}
+\caption{Verification-congestion and Bayesian demand-discipline elasticities in
+an illustrative smooth specification.}
+\label{fig:forces}
+\end{figure}

@@ -56,9 +56,10 @@ class GammaReturns(Distribution):
             raise ValueError("shape must be a positive integer and scale positive")
     def cdf(self, r):
         if r <= 0: return 0.0
+        if r == float("inf"): return 1.0
         z=r/self.scale
         return 1-exp(-z)*sum(z**j/factorial(j) for j in range(self.shape))
-    def pdf(self, r): return 0.0 if r <= 0 else r**(self.shape-1)*exp(-r/self.scale)/(factorial(self.shape-1)*self.scale**self.shape)
+    def pdf(self, r): return 0.0 if r <= 0 or r == float("inf") else r**(self.shape-1)*exp(-r/self.scale)/(factorial(self.shape-1)*self.scale**self.shape)
     def describe(self): return f"Gamma(k={self.shape},theta={self.scale:g})"
 
 
@@ -120,9 +121,16 @@ def response_second_derivative(x,c,A,distribution: Distribution,pi=.3,lam=1.0,te
     return (response_derivative(hi,c,A,distribution,pi,lam,technology,fee)-response_derivative(lo,c,A,distribution,pi,lam,technology,fee))/(hi-lo)
 
 
-def trust_threshold(pi,g,loss): return min(1.0,pi*g/((1-pi)*loss))
+def _buyer_indifference_threshold(pi,g,loss):
+    # Do not clip the actual cutoff when testing buyer optimality: if it is
+    # above one, even the highest feasible entry has strictly positive surplus.
+    return pi*g/((1-pi)*loss)
+
+def trust_threshold(pi,g,loss):
+    """Feasible-domain clipped threshold for plots and legacy reporting."""
+    return min(1.0,_buyer_indifference_threshold(pi,g,loss))
 def posterior(pi,x): return pi/evidence_mass(pi,x)
-def trust_state(pi,x,g,loss): return "high" if x < trust_threshold(pi,g,loss) else "low"
+def trust_state(pi,x,g,loss): return "high" if x < _buyer_indifference_threshold(pi,g,loss) else "low"
 
 
 def buyer_aware_response(x,c,A,distribution,pi=.3,lam=1.0,technology="rational",g=2.0,loss=2.0,purchase_at_indifference=0.0):
@@ -132,8 +140,8 @@ def buyer_aware_response(x,c,A,distribution,pi=.3,lam=1.0,technology="rational",
     so a low type's return is zero and positive fabrication cost implies no entry.
     At x_T the buyer may mix with the supplied purchase probability.
     """
-    xt=trust_threshold(pi,g,loss)
-    if x < xt-EPS: p=1.0
+    xt=_buyer_indifference_threshold(pi,g,loss)
+    if xt > 1 or x < xt-EPS: p=1.0
     elif x > xt+EPS: p=0.0
     else: p=min(1.0,max(0.0,purchase_at_indifference))
     q=audit_probability(x,A,pi,lam,technology)
@@ -191,13 +199,14 @@ def bayesian_equilibria(c,A,distribution,pi=.3,lam=1.0,technology="rational",g=2
     buyer mixing can support entry if the full-purchase response reaches x_T.
     No equilibrium can lie above x_T when c>0.
     """
-    xt=trust_threshold(pi,g,loss)
+    xt=_buyer_indifference_threshold(pi,g,loss)
     out=[]
     for e in equilibria(c,A,distribution,pi,lam,technology,tol=tol,grid=grid):
-        if e["x"] < xt-tol: out.append({**e,"buyer_purchase":1.0,"kind":"high-trust"})
-    latent=response(xt,c,A,distribution,pi,lam,technology)
-    if xt <= 1 and latent >= xt-tol:
-        # Find a buyer mixing probability p with entry response equal to x_T.
+        if xt > 1 or e["x"] < xt-tol:
+            out.append({**e,"buyer_purchase":1.0,"kind":"high-trust"})
+    # A mixing solution requires a genuine indifference cutoff in [0,1].
+    # Never apply the clipped display threshold as a buyer indifference point.
+    if 0 <= xt <= 1 and response(xt,c,A,distribution,pi,lam,technology) >= xt-tol:
         lo,hi=0.0,1.0
         for _ in range(80):
             p=(lo+hi)/2
@@ -205,7 +214,11 @@ def bayesian_equilibria(c,A,distribution,pi=.3,lam=1.0,technology="rational",g=2
             if z < xt: lo=p
             else: hi=p
         p=(lo+hi)/2
-        out.append({"x":xt,"slope":float("nan"),"stable":False,"residual":abs(buyer_aware_response(xt,c,A,distribution,pi,lam,technology,g,loss,p)-xt),"buyer_purchase":p,"kind":"trust-boundary"})
+        residual=abs(buyer_aware_response(xt,c,A,distribution,pi,lam,technology,g,loss,p)-xt)
+        # A discontinuous return distribution may not admit this mixing
+        # representation. Report only a residual-verified equilibrium.
+        if residual <= tol:
+            out.append({"x":xt,"slope":float("nan"),"stable":False,"residual":residual,"buyer_purchase":p,"kind":"trust-boundary"})
     return sorted(out,key=lambda z:z["x"])
 
 
@@ -233,7 +246,7 @@ def verification_mec(x,A,pi=.3,lam=1.0,technology="rational",loss=1.0,k=0.0):
 
 def welfare(x,c,A,pi=.3,lam=1.0,technology="rational",g=2.0,loss=2.0,k=.1,honest_trade=True):
     q=audit_probability(x,A,pi,lam,technology); M=evidence_mass(pi,x)
-    trust=x<trust_threshold(pi,g,loss)
+    trust=trust_state(pi,x,g,loss)=="high"
     good_trade=pi*g if (trust or honest_trade) else pi*q*g
     bad_loss=(1-pi)*x*(1-q)*loss
     fabrication=(1-pi)*x*c

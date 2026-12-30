@@ -31,7 +31,7 @@ def root_rows(dist,tech,c,A,pi=.3,lam=1):
       "trust_state":";".join(trust_state(pi,x,2,2) for x in xs),
       "welfare":";".join(f"{welfare(x,c,A,pi,lam,tech):.8g}" for x in xs),
       "MEC":";".join(f"{verification_mec(x,A,pi,lam,tech,2,0):.8g}" for x in xs),
-      "stable_low_trust_equilibria":sum(e["stable"] and e["x"]>=trust_threshold(pi,2,2) for e in es),
+      "stable_low_trust_equilibria":sum(e["stable"] and trust_state(pi,e["x"],2,2)=="low" for e in es),
       "fold_indicator":int(any(abs(e["slope"]-1)<.04 for e in es)),
       "hysteresis_indicator":0,
     }

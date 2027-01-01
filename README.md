@@ -117,3 +117,33 @@ Finite-population survival is noisy when deceptive attempts are rare. Response-r
 recovery can be unidentified or unstable with weak denominators. Logit and bounded-
 Bayesian agents are robustness devices, not estimates of psychology. External economist
 review and any future ethics-approved human experiment remain separate workstreams.
+
+### Restricted endogenous capacity benchmark (private additive candidate)
+
+The `veritas.m2_4_endogenous_capacity.EndogenousCapacityBenchmark` API provides a
+reusable analytical diagnostic distinct from the existing behavioral `adaptive`
+mode in the computational Lab. It uses rational auditing with λ=1, uniform seller
+returns on [0,2], a power distribution of Bayesian buyer thresholds, and a
+contemporaneous verification rule `A(x)=A0+kappa*M(x)`. At a supplied verified
+interior equilibrium, `compare_interior(x)` compares the slope of the adaptive
+entry map to that of a fixed-capacity map anchored to the same capacity at that
+state. `response(x)` evaluates the actual adaptive response. For example:
+
+```python
+from veritas.m2_4_endogenous_capacity import EndogenousCapacityBenchmark
+model = EndogenousCapacityBenchmark(pi=.2, A0=.05, kappa=1, alpha=.75, cost=.5)
+print(model.compare_interior(.18635566323922043))
+```
+
+The signed slope reduction is nonnegative, but the local discrete stability
+margin need not improve: a negative slope can cross −1. The diagnostic excludes
+boundary and clipped states, rejects off-equilibrium inputs and reports marginal
+cases as inconclusive. This is a conditional synthetic model comparison, not
+root enumeration, global dynamics, budget-balanced capacity provision, welfare,
+empirical evidence or policy recommendation. The existing browser/Streamlit
+controls, historical simulations, manuscript and frozen release outputs are unchanged.
+
+Numerical boundary guard: compare_interior refuses states, buyer posteriors,
+sale probabilities or seller thresholds unresolved near numerical boundaries,
+using max(tolerance, 64 ulps at 1). This is conservative and may reject
+mathematically valid interior cases; it is not rigorous root certification.
